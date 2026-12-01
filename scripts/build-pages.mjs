@@ -31,10 +31,6 @@ const PAGES = [
 const isExternal = (u) =>
   /^(https?:)?\/\//i.test(u) || /^(data:|#|mailto:|tel:)/i.test(u);
 
-/**
- * Replace <i data-icon="name" class="..."></i> with the inline SVG from
- * lucide-static. The placeholder's classes are copied onto the <svg>.
- */
 async function inlineIcons(html) {
   const re = /<i\s+data-icon="([a-z0-9-]+)"([^>]*)>\s*<\/i>/g;
   const names = [...new Set([...html.matchAll(re)].map((m) => m[1]))];
@@ -82,7 +78,6 @@ async function renderPage(page, template, resume, appJs) {
   root.dataset.base = page.base;
   root.dataset.altUrl = page.alt;
 
-  // Fix asset paths so they work from / and from /en/
   const rebase = (u) =>
     !u || isExternal(u) ? u : page.base + u.replace(/^\.?\//, "");
   document
@@ -101,7 +96,6 @@ async function renderPage(page, template, resume, appJs) {
   window.eval(appJs);
   await rendered;
 
-  // SEO tags
   const head = document.head;
   const add = (tag, attrs) => {
     const el = document.createElement(tag);
@@ -140,13 +134,12 @@ async function main() {
   await fs.rm(OUT, { recursive: true, force: true });
   await fs.mkdir(OUT, { recursive: true });
 
-  // Copy static assets
   for (const dir of ["css", "js", "data", "media"]) {
     await fs.cp(dir, path.join(OUT, dir), { recursive: true }).catch(() => {
       console.warn(`skip: ${dir}/ not found`);
     });
   }
-  await fs.writeFile(path.join(OUT, ".nojekyll"), "");
+  await fs.writeFile(path.join(OUT, ".nojekyll"), ""); // need for github pages: disable website processing using jekyll
   await fs.copyFile("CNAME", path.join(OUT, "CNAME")).catch(() => {});
 
   for (const page of PAGES) {
