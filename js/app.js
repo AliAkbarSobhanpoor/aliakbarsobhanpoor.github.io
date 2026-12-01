@@ -1,16 +1,33 @@
 /* ==========================================================================
    Resume app — renders the bilingual (EN/FA) resume from a JSON file.
    Expected JSON shape: { translations, personal, about, skills, experience,
-   education, projects, languages }  (personal.photo = "/media/profile.png")
+   education, projects, languages }  (personal.photo = "media/profile.png")
+
+   Works in 2 modes:
+   1. Build mode (scripts/build-pages.mjs): <html> carries data-page-lang,
+      data-base and data-alt-url, so the URL decides the language
+      (/ = FA, /en/ = EN) and the toggle navigates between the two pages.
+   2. Dev mode (plain index.html): no data attributes, so the language comes
+      from localStorage and the toggle switches in place.
+      (Icons only appear in build mode; use `npm run preview`.)
    ========================================================================== */
 
 (() => {
   "use strict";
 
   // ---- Config -------------------------------------------------------------
-  const DATA_URL = "./data/resume.json"; // change to wherever your JSON lives
+  const root = document.documentElement;
+  const BASE = root.dataset.base || "./"; // "./" on /, "../" on /en/
+  const PAGE_LANG = root.dataset.pageLang; // "fa" | "en" | undefined
+  const ALT_URL = root.dataset.altUrl; // link to the other language page
+  const DATA_URL = `${BASE}data/resume.json`;
   const DEFAULT_LANG = "en";
-  const PHOTO_FALLBACK = "/media/profile.png";
+
+  /** Turn "/media/x.png" or "media/x.png" into a path that works on any page. */
+  const asset = (p) =>
+    /^(https?:)?\/\/|^data:/i.test(p)
+      ? p
+      : BASE + String(p).replace(/^\.?\//, "");
 
   // Persian UI strings (the English ones also come from data.translations).
   const UI_FA = {
@@ -29,6 +46,10 @@
       teaching: "تدریس",
       languages: "زبان‌ها",
     },
+    ui: {
+      theme: "تغییر پوسته",
+      pdf: "دانلود PDF",
+    },
   };
 
   const UI_EN_FALLBACK = {
@@ -46,6 +67,10 @@
       projects: "Projects",
       teaching: "Teaching",
       languages: "Languages",
+    },
+    ui: {
+      theme: "Toggle theme",
+      pdf: "Download PDF",
     },
   };
 
@@ -66,7 +91,8 @@
 
   // ---- State --------------------------------------------------------------
   let data = null;
-  let lang = DEFAULT_LANG;
+  let lang =
+    PAGE_LANG === "fa" || PAGE_LANG === "en" ? PAGE_LANG : DEFAULT_LANG;
 
   // ---- Small helpers ------------------------------------------------------
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -116,13 +142,12 @@
     if (/^present$/i.test(value)) return "تاکنون";
     const translated = value.replace(
       /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,
-      (m) => MONTHS_FA[m]
+      (m) => MONTHS_FA[m],
     );
     return toFaDigits(translated);
   };
 
-  const dateRange = (start, end) =>
-    `${formatDate(start)} — ${formatDate(end)}`;
+  const dateRange = (start, end) => `${formatDate(start)} — ${formatDate(end)}`;
 
   const uiString = (path) => {
     const fromData = getPath(data?.translations, path);
@@ -162,11 +187,7 @@
     const img = $("#profilePhoto");
     if (!img) return;
 
-    const src = data.personal?.photo || PHOTO_FALLBACK;
-    if (!src) {
-      img.remove();
-      return;
-    }
+    const src = asset(data.personal?.photo || "media/profile.png");
 
     if (img.getAttribute("src") !== src) img.setAttribute("src", src);
     img.alt = t(data.personal?.name);
@@ -180,8 +201,8 @@
       .map(
         (skill) =>
           `<span class="rounded-md border border-line bg-surface px-2.5 py-1 text-[0.8rem] text-ink">${esc(
-            t(skill.name)
-          )}</span>`
+            t(skill.name),
+          )}</span>`,
       )
       .join("");
   }
@@ -195,7 +216,7 @@
           `<div class="flex gap-3">
             <span class="text-ink">${esc(t(item.name))}</span>
             <span>${esc(t(item.level))}</span>
-          </div>`
+          </div>`,
       )
       .join("");
   }
@@ -208,16 +229,16 @@
         (job) => `
         <article class="grid gap-2 md:grid-cols-[150px_minmax(0,1fr)] md:gap-6">
           <div class="text-[0.82rem] text-muted">${esc(
-            dateRange(job.start, job.end)
+            dateRange(job.start, job.end),
           )}</div>
           <div>
             <h3 class="font-semibold text-ink">${esc(t(job.position))}</h3>
             <p class="text-[0.9rem] text-accent">${esc(job.company)}</p>
             <div class="mt-3 text-muted [&_li]:mb-1.5 [&_ul]:list-disc [&_ul]:ps-5">${t(
-              job.description
+              job.description,
             )}</div>
           </div>
-        </article>`
+        </article>`,
       )
       .join("");
   }
@@ -230,16 +251,14 @@
         (item) => `
         <article class="grid gap-2 md:grid-cols-[150px_minmax(0,1fr)] md:gap-6">
           <div class="text-[0.82rem] text-muted">${esc(
-            dateRange(item.start, item.end)
+            dateRange(item.start, item.end),
           )}</div>
           <div>
             <h3 class="font-semibold text-ink">${esc(t(item.degree))}</h3>
-            <p class="text-[0.9rem] text-accent">${esc(
-              t(item.institution)
-            )}</p>
+            <p class="text-[0.9rem] text-accent">${esc(t(item.institution))}</p>
             <p class="mt-2 text-muted">${esc(t(item.description))}</p>
           </div>
-        </article>`
+        </article>`,
       )
       .join("");
   }
@@ -253,19 +272,19 @@
         <article class="rounded-xl border border-line bg-surface p-5">
           <h3 class="font-semibold text-ink">${esc(t(project.name))}</h3>
           <p class="mt-2 text-[0.9rem] text-muted">${esc(
-            t(project.description)
+            t(project.description),
           )}</p>
           <div class="mt-4 flex flex-wrap gap-1.5" dir="ltr">
             ${(project.stack ?? [])
               .map(
                 (tech) =>
                   `<span class="rounded-md bg-surface-soft px-2 py-0.5 text-[0.75rem] text-muted">${esc(
-                    tech
-                  )}</span>`
+                    tech,
+                  )}</span>`,
               )
               .join("")}
           </div>
-        </article>`
+        </article>`,
       )
       .join("");
   }
@@ -280,20 +299,41 @@
   }
 
   // ---- Language / theme ---------------------------------------------------
+  /** Update button labels without touching the icons inside them. */
+  function renderButtonLabels() {
+    const label = $("#languageLabel");
+    if (label) label.textContent = lang === "fa" ? "EN" : "FA";
+
+    const langBtn = $("#languageToggle");
+    if (langBtn) {
+      langBtn.setAttribute(
+        "aria-label",
+        lang === "fa" ? "Switch to English" : "تغییر به فارسی",
+      );
+    }
+
+    const themeBtn = $("#themeToggle");
+    if (themeBtn) {
+      const text = uiString("ui.theme");
+      themeBtn.setAttribute("aria-label", text);
+      themeBtn.setAttribute("title", text);
+    }
+
+    const pdfBtn = $("#pdfDownload");
+    if (pdfBtn) {
+      const text = uiString("ui.pdf");
+      pdfBtn.setAttribute("aria-label", text);
+      pdfBtn.setAttribute("title", text);
+    }
+  }
+
   function applyLanguage() {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === "fa" ? "rtl" : "ltr";
     document.body.dir = html.dir;
 
-    const toggle = $("#languageToggle");
-    if (toggle) {
-      toggle.textContent = lang === "fa" ? "EN" : "FA";
-      toggle.setAttribute(
-        "aria-label",
-        lang === "fa" ? "Switch to English" : "تغییر به فارسی"
-      );
-    }
+    renderButtonLabels();
 
     document.title = `${t(data.personal?.name)} — ${
       lang === "fa" ? "رزومه" : "Resume"
@@ -318,7 +358,7 @@
     }
 
     document.dispatchEvent(
-      new CustomEvent("resume:rendered", { detail: { lang } })
+      new CustomEvent("resume:rendered", { detail: { lang } }),
     );
   }
 
@@ -328,16 +368,15 @@
     render();
   }
 
+  /** The sun/moon icons switch via CSS ([data-theme]), so only the attribute is set. */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    const btn = $("#themeToggle");
-    if (btn) btn.textContent = theme === "dark" ? "☾" : "☼";
   }
 
   function initTheme() {
     const saved = store.get("theme");
     const prefersDark = window.matchMedia?.(
-      "(prefers-color-scheme: dark)"
+      "(prefers-color-scheme: dark)",
     ).matches;
     applyTheme(saved ?? (prefersDark ? "dark" : "light"));
 
@@ -353,7 +392,7 @@
 
   // ---- Boot ---------------------------------------------------------------
   async function loadData() {
-    if (window.RESUME_DATA) return window.RESUME_DATA; // optional inline data
+    if (window.RESUME_DATA) return window.RESUME_DATA; // inline data (build step)
     const res = await fetch(DATA_URL, { cache: "no-cache" });
     if (!res.ok) throw new Error(`Failed to load ${DATA_URL} (${res.status})`);
     return res.json();
@@ -374,12 +413,26 @@
       return;
     }
 
+    // The page URL decides the language; localStorage is only a dev fallback.
     const savedLang = store.get("lang");
-    lang = savedLang === "fa" || savedLang === "en" ? savedLang : DEFAULT_LANG;
+    lang =
+      PAGE_LANG === "fa" || PAGE_LANG === "en"
+        ? PAGE_LANG
+        : savedLang === "fa" || savedLang === "en"
+          ? savedLang
+          : DEFAULT_LANG;
 
-    $("#languageToggle")?.addEventListener("click", () =>
-      setLanguage(lang === "fa" ? "en" : "fa")
-    );
+    $("#languageToggle")?.addEventListener("click", () => {
+      const next = lang === "fa" ? "en" : "fa";
+      if (ALT_URL) {
+        // Built site: go to the other page (/ or /en/), keep the #section
+        store.set("lang", next);
+        location.href = ALT_URL + location.hash;
+      } else {
+        // Dev mode: switch in place
+        setLanguage(next);
+      }
+    });
 
     render();
   }
@@ -389,6 +442,7 @@
     getLang: () => lang,
     getData: () => data,
     setLanguage,
+    asset,
   };
 
   if (document.readyState === "loading") {

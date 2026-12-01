@@ -34,6 +34,18 @@
         --accent: #5eead4;
         --accent-soft: #123f3a;
       }
+
+      /* Theme icon: show the sun in light mode, the moon in dark mode */
+      .icon-moon {
+        display: none;
+      }
+      [data-theme="dark"] .icon-sun {
+        display: none;
+      }
+      [data-theme="dark"] .icon-moon {
+        display: block;
+      }
+
       @media print {
         :root,
         [data-theme="dark"] {
@@ -85,27 +97,36 @@
             >Projects</a
           >
         </nav>
+
+        <!--
+          Icons: <i data-icon="NAME"> is replaced at build time by the
+          matching SVG from lucide-static (scripts/build-pages.mjs).
+          Its classes are copied onto the <svg>.
+        -->
         <div class="flex gap-2">
           <button
             id="themeToggle"
-            class="h-9 min-w-9 cursor-pointer rounded-[9px] border border-line bg-surface text-ink"
+            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[9px] border border-line bg-surface text-ink transition-colors hover:border-accent hover:text-accent"
             aria-label="Toggle theme"
+            title="Toggle theme"
           >
-            ☼
+            <i data-icon="sun" class="icon-sun h-[18px] w-[18px]"></i>
+            <i data-icon="moon" class="icon-moon h-[18px] w-[18px]"></i>
           </button>
           <button
             id="languageToggle"
-            class="h-9 min-w-9 cursor-pointer rounded-[9px] border border-line bg-surface text-xs font-bold text-ink"
+            class="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] border border-line bg-surface px-2.5 text-xs font-bold text-ink transition-colors hover:border-accent hover:text-accent"
           >
-            FA
+            <i data-icon="languages" class="h-4 w-4"></i>
+            <span id="languageLabel">FA</span>
           </button>
           <button
             id="pdfDownload"
-            class="h-9 min-w-9 cursor-pointer rounded-[9px] border border-line bg-surface text-ink"
+            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[9px] border border-line bg-surface text-ink transition-colors hover:border-accent hover:text-accent"
             aria-label="Download PDF"
             title="Download PDF"
           >
-            ⬇
+            <i data-icon="download" class="h-[18px] w-[18px]"></i>
           </button>
         </div>
       </div>
@@ -121,7 +142,7 @@
         >
           <img
             id="profilePhoto"
-            src="/media/profile.png"
+            src="media/profile.png"
             alt="Ali Akbar Sobhanpoor"
             width="224"
             height="224"
