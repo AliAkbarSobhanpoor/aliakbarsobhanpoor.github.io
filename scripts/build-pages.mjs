@@ -32,35 +32,42 @@ const isExternal = (u) =>
   /^(https?:)?\/\//i.test(u) || /^(data:|#|mailto:|tel:)/i.test(u);
 
 async function inlineIcons(html) {
-  const re = /<i\s+data-icon="([a-z0-9-]+)"([^>]*)>\s*<\/i>/g;
-  const names = [...new Set([...html.matchAll(re)].map((m) => m[1]))];
+  const re = /<i\b([^>]*\bdata-icon="([a-z0-9-]+)"[^>]*)>\s*<\/i>/gi;
+
+  const matches = [...html.matchAll(re)];
+  const names = [...new Set(matches.map((m) => m[2]))];
+
+  console.log("Found icons:", names);
 
   const svgs = {};
+
   for (const name of names) {
     const file = path.join(ICON_DIR, `${name}.svg`);
+
     try {
-      const raw = await fs.readFile(file, "utf8");
-      svgs[name] = raw.replace(/<!--[\s\S]*?-->/g, "").trim();
+      svgs[name] = (await fs.readFile(file, "utf8"))
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .trim();
     } catch {
-      throw new Error(
-        `Icon "${name}" not found in lucide-static (looked for ${file}). ` +
-          `Run "npm i -D lucide-static" or check the name at lucide.dev.`,
-      );
+      throw new Error(`Icon "${name}" not found: ${file}`);
     }
   }
 
-  return html.replace(re, (_, name, attrs) => {
-    const extra = /class="([^"]*)"/.exec(attrs)?.[1] ?? "";
+  const result = html.replace(re, (_, attrs, name) => {
+    const classes = /\bclass="([^"]*)"/.exec(attrs)?.[1] ?? "";
+
     const svg = svgs[name];
-    if (/<svg[^>]*\sclass="/.test(svg)) {
-      return svg.replace(
-        /(<svg[^>]*?\sclass=")([^"]*)"/,
-        (_m, pre, cls) =>
-          `${pre}${`${cls} ${extra}`.trim()}" aria-hidden="true"`,
-      );
-    }
-    return svg.replace("<svg", `<svg class="${extra}" aria-hidden="true"`);
+
+    return svg.replace(/<svg\b/, `<svg class="${classes}" aria-hidden="true"`);
   });
+
+  if (result.includes("data-icon=")) {
+    throw new Error("Some icons were not converted to SVG.");
+  }
+
+  console.log(`Successfully inlined ${names.length} icons.`);
+
+  return result;
 }
 
 async function renderPage(page, template, resume, appJs) {
