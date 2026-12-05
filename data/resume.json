@@ -220,6 +220,26 @@
         "Django Channels",
         "Docker"
       ]
+    },
+    {
+      "name": {
+        "en": "BlogProject",
+        "fa": "سامانه وبلاگ با انتشار خودکار محتوا"
+      },
+      "description": {
+        "en": "A web-based blogging platform designed to streamline content publishing through automated distribution across multiple messaging platforms. Whenever a new post is published on the blog, its content is automatically shared on Telegram and Bale. The system uses asynchronous task processing to handle content distribution efficiently, ensuring seamless integration between the blogging platform and external messaging services.",
+        "fa": "یک سامانه وبلاگ‌نویسی با هدف ساده‌سازی فرآیند انتشار و توزیع محتوا در بسترهای مختلف. در این سامانه، پس از انتشار هر مطلب، محتوای آن به‌صورت خودکار و بدون نیاز به دخالت کاربر در پیام‌رسان‌های تلگرام و بله نیز منتشر می‌شود. برای مدیریت و اجرای فرآیند انتشار خودکار، از پردازش وظایف به‌صورت غیرهم‌زمان استفاده شده است تا توزیع محتوا با سرعت و کارایی بیشتری انجام شود."
+      },
+      "stack": [
+        "Django",
+        "Django REST Framework",
+        "Celery",
+        "Telegram Bot API",
+        "Bale API",
+        "React",
+        "JavaScript",
+        "Docker"
+      ]
     }
   ],
   "languages": [
