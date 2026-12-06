@@ -19,8 +19,8 @@
   "personal": {
     "photo": "/media/profile.png",
     "label": {
-      "en": "Backend Developer · Django",
-      "fa": "برنامه‌نویس Backend · Django"
+      "en": "Backend Software Engineer · Python & Django",
+      "fa": "مهندس نرم‌افزار بک‌اند · Python و Django"
     },
     "name": {
       "en": "Ali Akbar Sobhanpoor",
@@ -45,21 +45,21 @@
       },
       {
         "label": "Website",
-        "url": "https://aliakbarsobhanpoor.github.io"
+        "url": "https://sobhanpoor.ir"
       },
       {
-        "label": "09178857636",
+        "label": "Phone Number",
         "url": "tel:09178857636"
       },
       {
-        "label": "aliakbarsobhanpoor@gmail.com",
+        "label": "Email",
         "url": "mailto:aliakbarsobhanpoor@gmail.com"
       }
     ]
   },
   "about": {
-    "en": "I enjoy programming, Linux and learning new technologies. My experience includes identifying and fixing functional and security issues through careful testing, optimizing application performance, writing complex database queries, developing APIs and integrating web applications with external services.",
-    "fa": "علاقه‌مند به برنامه‌نویسی، لینوکس و یادگیری فناوری‌های جدید هستم. تجربه من شامل شناسایی و رفع مشکلات عملکردی و امنیتی، بهینه‌سازی عملکرد سامانه، نگارش کوئری‌های پیچیده، توسعه API و یکپارچه‌سازی نرم‌افزارهای تحت وب با سرویس‌های خارجی است."
+    "en": "My interest in software engineering began during my university studies, when I wrote my first program in C. Since then, I have been fascinated by Linux, web technologies, containerization, and the engineering behind complex software systems. I enjoy exploring how technologies work under the hood, experimenting with new tools, and continuously expanding my technical knowledge. I am particularly interested in backend engineering and software architecture. Having completed the third semester of my master's degree, I am now available for full-time professional opportunities in software engineering.",
+    "fa": "علاقه من به مهندسی نرم‌افزار از دوران دانشگاه و با نوشتن اولین برنامه به زبان C آغاز شد. از آن زمان، همواره به لینوکس، فناوری‌های وب، کانتینرسازی و مهندسی سیستم‌های نرم‌افزاری پیچیده علاقه‌مند بوده‌ام. از بررسی سازوکار فناوری‌ها، تجربه ابزارهای جدید و گسترش مستمر دانش فنی خود لذت می‌برم و به‌طور ویژه به مهندسی بک‌اند و معماری نرم‌افزار علاقه دارم. با پایان ترم سوم مقطع کارشناسی ارشد، اکنون شرایط لازم برای فعالیت حرفه‌ای و همکاری تمام‌وقت در حوزه مهندسی نرم‌افزار را دارم."
   },
   "skills": [
     {
@@ -72,10 +72,10 @@
       "name": "Django REST Framework"
     },
     {
-      "name": "FastAPI"
+      "name": "PostgreSQL"
     },
     {
-      "name": "PostgreSQL"
+      "name": "FastAPI"
     },
     {
       "name": "MongoDB"
@@ -88,6 +88,12 @@
     },
     {
       "name": "Docker"
+    },
+    {
+      "name": "Docker swarm mode"
+    },
+    {
+      "name": "Kubernetes"
     },
     {
       "name": "Linux"
@@ -109,8 +115,8 @@
       "start": "Jul 2025",
       "end": "Sep 2025",
       "description": {
-        "en": "<ul><li>Deployed the Dolox.ir car auction platform on the web.</li><li>Dockerized the application and used Nginx for traffic management.</li><li>Worked on stable deployment, web infrastructure and application performance.</li></ul>",
-        "fa": "<ul><li>مسئولیت استقرار پلتفرم مزایده خودرو Dolox.ir بر بستر وب.</li><li>Dockerize کردن سامانه و استفاده از Nginx برای مدیریت ترافیک.</li><li>کار روی استقرار پایدار، زیرساخت وب و بهینه‌سازی عملکرد سامانه.</li></ul>"
+        "en": "<ul><li>Deployed the Dolox.ir car auction platform to a production environment.</li><li>Containerized the application using Docker and configured Nginx as a reverse proxy for HTTP traffic management.</li><li>Configured and maintained the web deployment infrastructure to ensure reliable application delivery and operation.</li></ul>",
+        "fa": "<ul><li>استقرار پلتفرم مزایده خودرو Dolox.ir در محیط عملیاتی (Production).</li><li>کانتینرسازی سامانه با استفاده از Docker و پیکربندی Nginx به‌عنوان Reverse Proxy برای مدیریت ترافیک HTTP.</li><li>پیکربندی و نگهداری زیرساخت استقرار وب با هدف تضمین پایداری و عملکرد صحیح سامانه در محیط عملیاتی.</li></ul>"
       }
     },
     {
@@ -122,8 +128,8 @@
       "start": "Oct 2023",
       "end": "Oct 2025",
       "description": {
-        "en": "<ul><li>Contributed to the development of the Nama educational management system, used by organizations including Jihad Daneshgahi Tehran, Tehran University of Medical Sciences Jihad and Isfahan Cultural & Sports Organization.</li><li>Developed new services and features with Django and focused on performance optimization.</li><li>Improved complex queries by up to 30% in some cases and implemented caching where needed.</li><li>Developed APIs and documentation for integration with other systems, including SSO, virtual classroom services and payment gateways.</li></ul>",
-        "fa": "<ul><li>مشارکت در طراحی و توسعه نرم‌افزار مدیریت آموزشی «نما» که در سازمان‌هایی از جمله جهاد دانشگاهی تهران، جهاد دانشگاهی علوم پزشکی تهران و سازمان فرهنگی‌ورزشی اصفهان استفاده می‌شود.</li><li>توسعه سرویس‌ها و قابلیت‌های جدید با Django با تمرکز بر بهینه‌سازی عملکرد.</li><li>بهینه‌سازی کوئری‌های پیچیده تا ۳۰٪ در برخی موارد و پیاده‌سازی caching در بخش‌های مورد نیاز.</li><li>توسعه API و مستندسازی برای اتصال به سامانه‌های دیگر، از جمله SSO، سامانه‌های کلاس مجازی و درگاه‌های پرداخت.</li></ul>"
+        "en": "<ul><li>Contributed to the development of the Nama educational management system, used by organizations including Jihad Daneshgahi Tehran, Tehran University of Medical Sciences Jihad, and Isfahan Cultural & Sports Organization.</li><li>Developed new services and features using Django, with a focus on application performance and maintainability.</li><li>Optimized complex database queries, achieving performance improvements of up to 30% in some cases, and implemented caching where appropriate.</li><li>Designed, developed, and documented internal RESTful APIs using Django REST Framework and tools such as DRF Spectacular, following the OpenAPI specification.</li><li>Implemented integrations with external services and platforms, including Single Sign-On (SSO) systems, virtual classroom platforms (Adobe Connect and BigBlueButton), payment gateways, and the Maktabkhooneh learning platform.</li></ul>",
+        "fa": "<ul><li>مشارکت در توسعه سامانه مدیریت آموزشی «نما» که در سازمان‌هایی از جمله جهاد دانشگاهی تهران، جهاد دانشگاهی علوم پزشکی تهران و سازمان فرهنگی‌ورزشی اصفهان مورد استفاده قرار می‌گیرد.</li><li>توسعه سرویس‌ها و قابلیت‌های جدید با استفاده از Django، با تمرکز بر بهبود عملکرد و نگهداشت‌پذیری سامانه.</li><li>بهینه‌سازی کوئری‌های پیچیده پایگاه داده و دستیابی به بهبود عملکرد تا ۳۰ درصد در برخی موارد، همچنین پیاده‌سازی سازوکارهای کش در بخش‌های مورد نیاز.</li><li>طراحی، توسعه و مستندسازی APIهای داخلی مبتنی بر REST با استفاده از Django REST Framework و ابزارهایی مانند DRF Spectacular، مطابق با استاندارد OpenAPI.</li><li>توسعه و پیاده‌سازی یکپارچه‌سازی با سرویس‌ها و سامانه‌های خارجی، شامل سرویس‌های احراز هویت یکپارچه (SSO)، پلتفرم‌های کلاس مجازی Adobe Connect و BigBlueButton، درگاه‌های پرداخت و سامانه آموزشی مکتب‌خونه.</li></ul>"
       }
     },
     {
@@ -178,7 +184,12 @@
         "en": "Backend development and performance optimization for an educational management platform.",
         "fa": "توسعه Backend و بهینه‌سازی عملکرد یک سامانه مدیریت آموزشی."
       },
-      "stack": ["Django", "PostgreSQL", "Redis", "REST API"]
+      "stack": [
+        "Django",
+        "PostgreSQL",
+        "Redis",
+        "REST API"
+      ]
     },
     {
       "name": {
@@ -189,7 +200,11 @@
         "en": "Web deployment and infrastructure work for a car auction platform.",
         "fa": "استقرار وب و کار زیرساختی برای یک پلتفرم مزایده خودرو."
       },
-      "stack": ["Docker", "Nginx", "Linux"]
+      "stack": [
+        "Docker",
+        "Nginx",
+        "Linux"
+      ]
     },
     {
       "name": {
@@ -200,7 +215,11 @@
         "en": "A static website that collects and provides information about medical and scientific databases.",
         "fa": "یک وبسایت استاتیک که وظیفه آن جمع آوری و ارائه توضیحات درباره پایگاه های علمی پزشکی است "
       },
-      "stack": ["HTML", "Tailwind CSS", "JavaScript"]
+      "stack": [
+        "HTML",
+        "Tailwind CSS",
+        "JavaScript"
+      ]
     },
     {
       "name": {
