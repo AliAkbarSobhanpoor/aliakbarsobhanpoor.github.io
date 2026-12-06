@@ -72,7 +72,13 @@
       "name": "Django REST Framework"
     },
     {
+      "name": "Design patterns"
+    },
+    {
       "name": "PostgreSQL"
+    },
+    {
+      "name": "SQL"
     },
     {
       "name": "FastAPI"
@@ -129,7 +135,7 @@
       "end": "Oct 2025",
       "description": {
         "en": "<ul><li>Contributed to the development of the Nama educational management system, used by organizations including Jihad Daneshgahi Tehran, Tehran University of Medical Sciences Jihad, and Isfahan Cultural & Sports Organization.</li><li>Developed new services and features using Django, with a focus on application performance and maintainability.</li><li>Optimized complex database queries, achieving performance improvements of up to 30% in some cases, and implemented caching where appropriate.</li><li>Designed, developed, and documented internal RESTful APIs using Django REST Framework and tools such as DRF Spectacular, following the OpenAPI specification.</li><li>Implemented integrations with external services and platforms, including Single Sign-On (SSO) systems, virtual classroom platforms (Adobe Connect and BigBlueButton), payment gateways, and the Maktabkhooneh learning platform.</li></ul>",
-        "fa": "<ul><li>مشارکت در توسعه سامانه مدیریت آموزشی «نما» که در سازمان‌هایی از جمله جهاد دانشگاهی تهران، جهاد دانشگاهی علوم پزشکی تهران و سازمان فرهنگی‌ورزشی اصفهان مورد استفاده قرار می‌گیرد.</li><li>توسعه سرویس‌ها و قابلیت‌های جدید با استفاده از Django، با تمرکز بر بهبود عملکرد و نگهداشت‌پذیری سامانه.</li><li>بهینه‌سازی کوئری‌های پیچیده پایگاه داده و دستیابی به بهبود عملکرد تا ۳۰ درصد در برخی موارد، همچنین پیاده‌سازی سازوکارهای کش در بخش‌های مورد نیاز.</li><li>طراحی، توسعه و مستندسازی APIهای داخلی مبتنی بر REST با استفاده از Django REST Framework و ابزارهایی مانند DRF Spectacular، مطابق با استاندارد OpenAPI.</li><li>توسعه و پیاده‌سازی یکپارچه‌سازی با سرویس‌ها و سامانه‌های خارجی، شامل سرویس‌های احراز هویت یکپارچه (SSO)، پلتفرم‌های کلاس مجازی Adobe Connect و BigBlueButton، درگاه‌های پرداخت و سامانه آموزشی مکتب‌خونه.</li></ul>"
+        "fa": "<ul><li>مشارکت در توسعه سامانه مدیریت آموزشی «نما» که در سازمان‌هایی از جمله جهاد دانشگاهی تهران، جهاد دانشگاهی علوم پزشکی تهران و سازمان فرهنگی‌ورزشی اصفهان مورد استفاده قرار می‌گیرد.</li><li>توسعه سرویس‌ها و قابلیت‌های جدید با استفاده از Django، با تمرکز بر بهبود عملکرد، پایداری و قابلیت توسعه سامانه.</li><li>بهینه‌سازی کوئری‌های پیچیده پایگاه داده و دستیابی به بهبود عملکرد تا ۳۰ درصد در برخی موارد، همچنین پیاده‌سازی سازوکارهای کش در بخش‌های مورد نیاز.</li><li>طراحی، توسعه و مستندسازی APIهای داخلی مبتنی بر REST با استفاده از Django REST Framework و ابزارهایی مانند DRF Spectacular، مطابق با استاندارد OpenAPI.</li><li>توسعه و پیاده‌سازی یکپارچه‌سازی با سرویس‌ها و سامانه‌های خارجی، شامل سرویس‌های احراز هویت یکپارچه (SSO)، پلتفرم‌های کلاس مجازی Adobe Connect و BigBlueButton، درگاه‌های پرداخت و سامانه آموزشی مکتب‌خونه.</li></ul>"
       }
     },
     {
@@ -141,8 +147,8 @@
       "start": "Oct 2023",
       "end": "Oct 2024",
       "description": {
-        "en": "<ul><li>Taught Python and WordPress to students aged 9–17.</li><li>Also taught fundamentals of HTML and CSS.</li><li>Strengthened communication, patience, educational creativity and the ability to simplify technical concepts.</li></ul>",
-        "fa": "<ul><li>تدریس Python و WordPress به رده سنی ۹ تا ۱۷ سال.</li><li>آموزش مفاهیم پایه HTML و CSS.</li><li>تقویت مهارت‌های ارتباطی، صبر، خلاقیت آموزشی و ساده‌سازی مفاهیم فنی.</li></ul>"
+        "en": "<ul><li>Taught Python and WordPress to students aged 9–17.</li><li>Introduced students to web development fundamentals, including HTML, CSS, and JavaScript.</li><li>Developed communication and teaching skills through explaining technical concepts in an accessible and engaging way.</li></ul>",
+        "fa": "<ul><li>تدریس Python و WordPress به دانش‌آموزان ۹ تا ۱۷ سال.</li><li>آموزش مبانی توسعه وب، شامل HTML، CSS و JavaScript.</li><li>تقویت مهارت‌های ارتباطی و آموزشی از طریق انتقال مفاهیم فنی به زبانی ساده و قابل فهم.</li></ul>"
       }
     }
   ],
@@ -186,9 +192,22 @@
       },
       "stack": [
         "Django",
+        "Django Template",
+        "Django Filter",
+        "Django Tables 2",
+        "Django ORM",
         "PostgreSQL",
+        "SQL",
         "Redis",
-        "REST API"
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "HTMX",
+        "Django REST Framework",
+        "Docker",
+        "Docker Compose",
+        "Git",
+        "Gitea"
       ]
     },
     {
@@ -202,6 +221,7 @@
       },
       "stack": [
         "Docker",
+        "Docker Compose",
         "Nginx",
         "Linux"
       ]
@@ -212,13 +232,14 @@
         "fa": "پایگاه های داده پزشکی"
       },
       "description": {
-        "en": "A static website that collects and provides information about medical and scientific databases.",
-        "fa": "یک وبسایت استاتیک که وظیفه آن جمع آوری و ارائه توضیحات درباره پایگاه های علمی پزشکی است "
+        "en": "A static website designed to collect, organize, and provide information about medical and scientific databases. The website is hosted and delivered through ArvanCloud Object Storage (Buckets), providing a lightweight and efficient deployment solution.",
+        "fa": "یک وب‌سایت استاتیک با هدف گردآوری، سازمان‌دهی و ارائه اطلاعات درباره پایگاه‌های اطلاعاتی علمی و پزشکی. این وب‌سایت از طریق فضای ذخیره‌سازی ابری ابر آروان (باکت‌ها) میزبانی و در دسترس کاربران قرار می‌گیرد."
       },
       "stack": [
         "HTML",
         "Tailwind CSS",
-        "JavaScript"
+        "JavaScript",
+        "ArvanCloud Object Storage"
       ]
     },
     {
@@ -231,19 +252,22 @@
         "fa": "پلتفرمی مبتنی بر هوش مصنوعی برای کمک به پژوهشگران در نگارش، بهینه‌سازی و تبدیل کوئری‌های جستجوی علمی. این پلتفرم با تحلیل موضوع پژوهش، پایگاه‌های اطلاعاتی مناسب را پیشنهاد می‌دهد و امکان نگارش راهبردهای جستجو و تبدیل کوئری میان پایگاه‌هایی مانند اسکوپوس، وب آو ساینس و پابمد را با در نظر گرفتن تفاوت‌های ساختاری، عملگرها، فیلدهای جستجو و واژگان کنترل‌شده هر پایگاه فراهم می‌کند."
       },
       "stack": [
-        "React",
-        "JavaScript",
-        "Tailwind CSS",
+        "python",
         "Django",
+        "Django ORM",
+        "Django Test Framework",
         "Django REST Framework",
         "Django Channels",
-        "Docker"
+        "Docker",
+        "React",
+        "JavaScript",
+        "Tailwind CSS"
       ]
     },
     {
       "name": {
-        "en": "BlogProject",
-        "fa": "سامانه وبلاگ با انتشار خودکار محتوا"
+        "en": "Automated Content Publishing Platform",
+        "fa": "سامانه انتشار و توزیع خودکار محتوا"
       },
       "description": {
         "en": "A web-based blogging platform designed to streamline content publishing through automated distribution across multiple messaging platforms. Whenever a new post is published on the blog, its content is automatically shared on Telegram and Bale. The system uses asynchronous task processing to handle content distribution efficiently, ensuring seamless integration between the blogging platform and external messaging services.",
@@ -251,6 +275,7 @@
       },
       "stack": [
         "Django",
+        "Django Test Framework",
         "Django REST Framework",
         "Celery",
         "Telegram Bot API",
@@ -258,6 +283,23 @@
         "React",
         "JavaScript",
         "Docker"
+      ]
+    },
+    {
+      "name": {
+        "en": "Warehouse & Inventory Management System",
+        "fa": "سامانه مدیریت انبار و موجودی"
+      },
+      "description": {
+        "en": "A web-based warehouse and inventory management system designed to streamline warehouse operations, manage product inventory, generate invoices, and provide inventory reports. The system is developed using Django, with its user interface built using Django Templates and the AdminLTE dashboard template. Django Formsets are used to handle dynamic and grouped form submissions efficiently.",
+        "fa": "یک سامانه تحت وب برای مدیریت عملیات انبارداری و موجودی کالا که با هدف ساده‌سازی فرآیندهای انبار و مدیریت اطلاعات کالاها توسعه داده شده است. این سامانه امکان مدیریت موجودی، صدور فاکتور و تهیه گزارش‌های انبار را فراهم می‌کند. رابط کاربری آن با استفاده از Django Template و قالب مدیریتی AdminLTE پیاده‌سازی شده و برای مدیریت فرم‌های پویا و گروهی از Django Formset استفاده شده است."
+      },
+      "stack": [
+        "Django",
+        "Django Templates",
+        "Django Formsets",
+        "Django ORM",
+        "AdminLTE"
       ]
     }
   ],
