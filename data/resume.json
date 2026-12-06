@@ -84,9 +84,6 @@
       "name": "FastAPI"
     },
     {
-      "name": "MongoDB"
-    },
-    {
       "name": "Redis"
     },
     {
@@ -94,12 +91,6 @@
     },
     {
       "name": "Docker"
-    },
-    {
-      "name": "Docker swarm mode"
-    },
-    {
-      "name": "Kubernetes"
     },
     {
       "name": "Linux"
