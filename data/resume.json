@@ -19,8 +19,8 @@
   "personal": {
     "photo": "/media/profile.png",
     "label": {
-      "en": "Backend Software Engineer · Python & Django",
-      "fa": "مهندس نرم‌افزار بک‌اند · Python و Django"
+      "en": "Backend Developer · Python & Django",
+      "fa": "توسعه‌دهنده بک‌اند · Python و Django"
     },
     "name": {
       "en": "Ali Akbar Sobhanpoor",
@@ -31,28 +31,28 @@
       "fa": "برنامه‌نویس بک‌اند (Django)"
     },
     "summary": {
-      "en": "Backend Developer with 4 years of experience in designing, developing, testing, and maintaining web applications and backend systems. Specialized in Django, RESTful API development, performance optimization, and building secure and scalable software, including 2 years of professional experience working with professional software development teams. Committed to continuous learning and improving software engineering practices.",
-      "fa": "توسعه‌دهنده بک‌اند با ۴ سال تجربه در طراحی، توسعه، تست و نگهداری نرم‌افزارهای تحت وب و سامانه‌های سمت سرور، مسلط به Django و توسعه APIهای مبتنی بر REST، بهینه‌سازی عملکرد و پیاده‌سازی نرم‌افزارهای امن و مقیاس‌پذیر؛ دارای ۲ سال تجربه تخصصی فعالیت در تیم‌های حرفه‌ای توسعه نرم‌افزار و متعهد به یادگیری مستمر و ارتقای مهارت‌های مهندسی نرم‌افزار."
+      "en": "Backend Developer with 2 years of professional experience building and maintaining Django and Django REST Framework systems used by multiple organizations. Experienced in database query optimization, caching, RESTful API design and documentation (OpenAPI), third-party integrations (SSO, payment gateways, virtual classroom platforms), and Docker-based deployment with Nginx.",
+      "fa": "توسعه‌دهنده بک‌اند با ۲ سال تجربه حرفه‌ای در توسعه و نگهداری سامانه‌های مبتنی بر Django و Django REST Framework که در چندین سازمان مورد استفاده قرار می‌گیرند. دارای تجربه در بهینه‌سازی کوئری‌های پایگاه داده، پیاده‌سازی کش، طراحی و مستندسازی APIهای REST (مطابق OpenAPI)، یکپارچه‌سازی با سرویس‌های خارجی (SSO، درگاه پرداخت، کلاس مجازی) و استقرار مبتنی بر Docker و Nginx."
     },
     "links": [
       {
-        "label": "LinkedIn",
+        "label": "https://www.linkedin.com/in/aliakbar-sobhanpoor/",
         "url": "https://www.linkedin.com/in/aliakbar-sobhanpoor/"
       },
       {
-        "label": "GitHub",
+        "label": "https://github.com/aliakbarsobhanpoor",
         "url": "https://github.com/aliakbarsobhanpoor"
       },
       {
-        "label": "Website",
+        "label": "https://sobhanpoort.ir",
         "url": "https://sobhanpoor.ir"
       },
       {
-        "label": "Phone Number",
+        "label": "09178857636",
         "url": "tel:09178857636"
       },
       {
-        "label": "Email",
+        "label": "aliakbarsobhanpoor@gmail.com",
         "url": "mailto:aliakbarsobhanpoor@gmail.com"
       }
     ]
@@ -153,8 +153,8 @@
       "start": "2025",
       "end": "Present",
       "description": {
-        "en": "Currently studying.",
-        "fa": "در حال تحصیل."
+        "en": "Completed all coursework. Many of my academic and technical projects were carried out during this period. Courses such as introductory programming, where SQL was taught, strengthened my database skills.",
+        "fa": "واحدهای درسی را تکمیل کرده‌ام. بسیاری از پروژه‌های دانشگاهی و فنی من در این دوره انجام شد. کلاس‌هایی مانند آموزش مبانی برنامه‌نویسی، که در آن SQL تدریس می‌شد، توانایی‌هایم را در حوزه پایگاه داده ارتقا داد."
       }
     },
     {
@@ -166,73 +166,12 @@
       "start": "2020",
       "end": "2024",
       "description": {
-        "en": "My programming journey started here with C++ in an introductory programming course.",
-        "fa": "مسیر برنامه‌نویسی من از این رشته و با درس مبانی برنامه‌نویسی و زبان ++C شروع شد."
+        "en": "Started programming here with C++ in an introductory programming course, then continued with self-study in web and backend development.",
+        "fa": "مسیر برنامه‌نویسی من از همین رشته و با درس مبانی برنامه‌نویسی و زبان C++ شروع شد و با خودآموزی در حوزه وب و بکاند ادامه پیدا کرد."
       }
     }
   ],
   "projects": [
-    {
-      "name": {
-        "en": "Nama Educational Management System",
-        "fa": "سامانه مدیریت آموزشی نما"
-      },
-      "description": {
-        "en": "Backend development and performance optimization for an educational management platform.",
-        "fa": "توسعه Backend و بهینه‌سازی عملکرد یک سامانه مدیریت آموزشی."
-      },
-      "stack": [
-        "Django",
-        "Django Template",
-        "Django Filter",
-        "Django Tables 2",
-        "Django ORM",
-        "PostgreSQL",
-        "SQL",
-        "Redis",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "HTMX",
-        "Django REST Framework",
-        "Docker",
-        "Docker Compose",
-        "Git",
-        "Gitea"
-      ]
-    },
-    {
-      "name": {
-        "en": "Dolox",
-        "fa": "Dolox"
-      },
-      "description": {
-        "en": "Web deployment and infrastructure work for a car auction platform.",
-        "fa": "استقرار وب و کار زیرساختی برای یک پلتفرم مزایده خودرو."
-      },
-      "stack": [
-        "Docker",
-        "Docker Compose",
-        "Nginx",
-        "Linux"
-      ]
-    },
-    {
-      "name": {
-        "en": "Medical Databases",
-        "fa": "پایگاه های داده پزشکی"
-      },
-      "description": {
-        "en": "A static website designed to collect, organize, and provide information about medical and scientific databases. The website is hosted and delivered through ArvanCloud Object Storage (Buckets), providing a lightweight and efficient deployment solution.",
-        "fa": "یک وب‌سایت استاتیک با هدف گردآوری، سازمان‌دهی و ارائه اطلاعات درباره پایگاه‌های اطلاعاتی علمی و پزشکی. این وب‌سایت از طریق فضای ذخیره‌سازی ابری ابر آروان (باکت‌ها) میزبانی و در دسترس کاربران قرار می‌گیرد."
-      },
-      "stack": [
-        "HTML",
-        "Tailwind CSS",
-        "JavaScript",
-        "ArvanCloud Object Storage"
-      ]
-    },
     {
       "name": {
         "en": "Search AI",
@@ -288,7 +227,7 @@
       "stack": [
         "Django",
         "Django Templates",
-        "Django Formsets",
+        "Django Formset",
         "Django ORM",
         "AdminLTE"
       ]
